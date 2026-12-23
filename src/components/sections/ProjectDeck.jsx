@@ -4,6 +4,7 @@ import { ArrowUpRight, Layers, RotateCcw, Sparkles } from 'lucide-react';
 import { PROJECTS } from '../../data/projects';
 import { ProjectModal } from '../ui/ProjectModal';
 import { Reveal } from '../ui/Reveal';
+import { SectionDivider } from '../ui/SectionDivider';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const SPRING_TRANSITION = {
@@ -26,10 +27,12 @@ export function ProjectDeck() {
   const transition = prefersReduced ? { duration: 0.01 } : SPRING_TRANSITION;
 
   return (
-    <section
-      id="projects"
-      className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
-    >
+    <>
+      <SectionDivider />
+      <section
+        id="projects"
+        className="mx-auto max-w-[1160px] px-6 py-20 sm:px-8 sm:py-28"
+      >
       <Reveal>
         <SectionHeading
           eyebrow="Projects"
@@ -273,6 +276,7 @@ export function ProjectDeck() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </section>
+      </section>
+    </>
   );
 }

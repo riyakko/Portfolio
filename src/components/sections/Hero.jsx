@@ -1,11 +1,26 @@
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, FileText, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { Reveal } from '../ui/Reveal';
 
 export function Hero() {
+  const sectionRef = useRef(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Subtle opposing scroll-linked architectural depth
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -22]);
+  const ghostFrameY = useTransform(scrollYProgress, [0, 1], [0, 14]);
+
   return (
     <section
       id="top"
+      ref={sectionRef}
       className="relative mx-auto max-w-[1160px] px-6 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32"
     >
       <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
@@ -84,10 +99,11 @@ export function Hero() {
           </div>
         </Reveal>
 
-        {/* Right: Signature portrait card */}
+        {/* Right: Signature portrait card with subtle scroll-linked depth */}
         <Reveal delay={110} className="lg:col-span-5">
           <div className="relative mx-auto max-w-[350px] lg:ml-auto lg:mr-0">
-            <div
+            <motion.div
+              style={prefersReduced ? undefined : { y: ghostFrameY }}
               className="pointer-events-none absolute -right-3 -bottom-3 h-full w-full rounded-[26px] border border-[var(--accent-border)] opacity-55"
               aria-hidden="true"
             />
@@ -113,7 +129,10 @@ export function Hero() {
               aria-hidden="true"
             />
 
-            <div className="relative overflow-hidden rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-3 backdrop-blur-md">
+            <motion.div
+              style={prefersReduced ? undefined : { y: portraitY }}
+              className="relative overflow-hidden rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-3 backdrop-blur-md"
+            >
               <div className="relative aspect-[4/4.5] overflow-hidden rounded-[18px] border border-[var(--border-subtle)] bg-[var(--surface-solid)]">
                 <img
                   src={PROFILE.portrait}
@@ -136,7 +155,7 @@ export function Hero() {
                   <span className="h-2 w-2 shrink-0 rounded-full bg-teal-400" aria-hidden="true" />
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </Reveal>
       </div>

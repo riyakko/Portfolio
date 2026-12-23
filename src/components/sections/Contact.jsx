@@ -11,7 +11,8 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
-import { Reveal } from '../ui/Reveal';
+import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal';
+import { SectionDivider } from '../ui/SectionDivider';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
@@ -99,10 +100,12 @@ export function Contact({ onNotify }) {
   };
 
   return (
-    <section
-      id="contact"
-      className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
-    >
+    <>
+      <SectionDivider />
+      <section
+        id="contact"
+        className="mx-auto max-w-[1160px] px-6 py-20 sm:px-8 sm:py-28"
+      >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left: Direct email copy + LinkedIn, OnlineJobs.ph, GitHub */}
         <Reveal className="lg:col-span-5">
@@ -112,9 +115,10 @@ export function Contact({ onNotify }) {
             description="Open for freelance web & mobile projects, UI design, and remote roles."
           />
 
-          <div className="mt-8 space-y-3">
+          <StaggerGroup className="mt-8 space-y-3">
             {/* One-click copyable email */}
-            <button
+            <StaggerItem>
+              <button
               type="button"
               onClick={handleCopyEmail}
               className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 text-left transition-all duration-200 hover:border-[var(--accent-border)]"
@@ -147,6 +151,7 @@ export function Contact({ onNotify }) {
                 )}
               </span>
             </button>
+            </StaggerItem>
 
             {/* LinkedIn, OnlineJobs.ph & GitHub */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-1">
@@ -154,33 +159,34 @@ export function Contact({ onNotify }) {
                 const Icon = SOCIAL_ICONS[social.id] || ArrowUpRight;
 
                 return (
-                  <a
-                    key={social.id}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
+                  <StaggerItem key={social.id}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-[var(--text)]">{social.label}</p>
+                          <p className="font-mono text-xs text-[var(--muted)]">
+                            {social.handle}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="font-medium text-[var(--text)]">{social.label}</p>
-                        <p className="font-mono text-xs text-[var(--muted)]">
-                          {social.handle}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
-                      aria-hidden="true"
-                    />
-                  </a>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </StaggerItem>
                 );
               })}
             </div>
-          </div>
+          </StaggerGroup>
         </Reveal>
 
         {/* Right: minimal contact form */}
@@ -285,6 +291,7 @@ export function Contact({ onNotify }) {
           </form>
         </Reveal>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

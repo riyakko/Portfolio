@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Award, Calendar, ExternalLink, Eye, X } from 'lucide-react';
 import { CERTIFICATES } from '../../data/certificates';
-import { Reveal } from '../ui/Reveal';
+import { Reveal, StaggerGroup, StaggerItem } from '../ui/Reveal';
+import { SectionDivider } from '../ui/SectionDivider';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function Certificates() {
@@ -24,10 +25,12 @@ export function Certificates() {
   }, [previewCert]);
 
   return (
-    <section
-      id="certificates"
-      className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
-    >
+    <>
+      <SectionDivider />
+      <section
+        id="certificates"
+        className="mx-auto max-w-[1160px] px-6 py-20 sm:px-8 sm:py-28"
+      >
       <Reveal>
         <SectionHeading
           eyebrow="Certificates"
@@ -36,9 +39,9 @@ export function Certificates() {
         />
       </Reveal>
 
-      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {CERTIFICATES.map((cert, index) => (
-          <Reveal key={cert.id} delay={index * 70}>
+      <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {CERTIFICATES.map((cert) => (
+          <StaggerItem key={cert.id}>
             <article className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)]">
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -86,9 +89,9 @@ export function Certificates() {
                 </div>
               )}
             </article>
-          </Reveal>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
 
       {/* Certificate preview modal */}
       <AnimatePresence>
@@ -145,6 +148,7 @@ export function Certificates() {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+      </section>
+    </>
   );
 }

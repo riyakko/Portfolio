@@ -1,33 +1,25 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../../data/profile';
 import { useActiveSection } from '../../hooks/useActiveSection';
 
 export function Navbar({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   const sectionIds = useMemo(
     () => NAV_LINKS.map((link) => link.href.replace('#', '')),
     []
   );
   const activeSection = useActiveSection(sectionIds);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) {
-        setScrollProgress(0);
-        return;
-      }
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / docHeight)));
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const isDark = theme === 'dark';
 
@@ -46,7 +38,7 @@ export function Navbar({ theme, onToggleTheme }) {
           <span className="break-words">{PROFILE.fullName}</span>
         </a>
 
-        {/* Right: Exact 5 nav links + theme toggle */}
+        {/* Right: Exact 5 nav links with gliding active pill + theme toggle */}
         <div className="flex shrink-0 items-center gap-2">
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((link) => {
@@ -58,12 +50,24 @@ export function Navbar({ theme, onToggleTheme }) {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                      : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]'
+                      ? 'text-[var(--accent-text)]'
+                      : 'text-[var(--muted)] hover:text-[var(--text)]'
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-nav-pill"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0.01 }
+                          : { type: 'spring', stiffness: 320, damping: 30 }
+                      }
+                      className="absolute inset-0 -z-10 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)]"
+                      aria-hidden="true"
+                    />
+                  )}
                   {link.label}
                 </a>
               );
@@ -96,10 +100,10 @@ export function Navbar({ theme, onToggleTheme }) {
         </div>
       </div>
 
-      {/* Subtle 2px scroll-progress hairline */}
-      <div
-        className="pointer-events-none h-[2px] w-full origin-left bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] transition-transform duration-150 ease-out"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+      {/* Spring-damped 2px scroll-progress hairline */}
+      <motion.div
+        className="pointer-events-none h-[2px] w-full origin-left bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)]"
+        style={{ scaleX: prefersReduced ? scrollYProgress : smoothProgress }}
         aria-hidden="true"
       />
 
