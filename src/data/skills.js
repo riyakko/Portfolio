@@ -159,7 +159,7 @@ export const SKILLS = [
     levelPct: 72,
     summary:
       'Cross-platform Android & mobile UI development with custom widgets, responsive layouts, and fluid screen transitions.',
-    projects: ['TinigBayan'],
+    projects: ['TinigBayan', "Millie's Munchies"],
   },
   {
     id: 'dart',
@@ -173,7 +173,7 @@ export const SKILLS = [
     levelPct: 70,
     summary:
       'Strongly typed app logic, async streams, and clean state management powering Flutter mobile experiences.',
-    projects: ['TinigBayan'],
+    projects: ['TinigBayan', "Millie's Munchies"],
   },
   {
     id: 'firebase',
@@ -201,7 +201,7 @@ export const SKILLS = [
     levelPct: 72,
     summary:
       'Postgres database tables, row-level security, auth flows, and realtime subscriptions for full-stack dashboards.',
-    projects: ['Parallax'],
+    projects: ["Millie's Munchies", 'Parallax'],
   },
   {
     id: 'wordpress',

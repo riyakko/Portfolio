@@ -46,14 +46,14 @@ export const PROJECTS = [
       'Manual DM ordering led to slow customer responses, missed customizations, and difficulty keeping track of daily baked inventory.',
     solution:
       'Designed and built an inviting storefront with clear menu categorization, guided checkout steps, and structured inventory visibility so customers order effortlessly.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Figma'],
+    stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL (PLpgSQL)', 'HTML', 'Figma'],
     features: [
       'Customer-friendly product catalog with clear pricing and mobile-first checkout flow.',
       'Inventory status tracking to prevent overselling limited daily batches.',
       'Cohesive brand identity, logo design, and responsive landing presentation.',
     ],
     liveUrl: 'https://millies-munchies-web.vercel.app/',
-    repoUrl: 'https://github.com/riyakko',
+    repoUrl: 'https://github.com/riyakko/MilliesMunchiesWeb',
     scatter: { rotate: -3.5, x: -22, y: -12 },
   },
   {

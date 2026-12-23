@@ -36,7 +36,7 @@ export function Certificates() {
         />
       </Reveal>
 
-      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
         {CERTIFICATES.map((cert, index) => (
           <Reveal key={cert.id} delay={index * 70}>
             <article className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)]">
@@ -55,7 +55,8 @@ export function Certificates() {
                   {cert.title}
                 </h3>
                 <p className="mt-1 font-mono text-xs text-[var(--accent-text)]">
-                  {cert.issuer} · ID {cert.credentialId}
+                  {cert.issuer}
+                  {cert.credentialId ? ` · ID ${cert.credentialId}` : ''}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
                   {cert.summary}

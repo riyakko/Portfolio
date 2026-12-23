@@ -22,6 +22,8 @@ const TECH_ICON_URLS = {
   dart: `${DEVICON}/dart/dart-original.svg`,
   firebase: `${DEVICON}/firebase/firebase-original.svg`,
   supabase: `${DEVICON}/supabase/supabase-original.svg`,
+  'postgresql (plpgsql)': `${DEVICON}/postgresql/postgresql-original.svg`,
+  plpgsql: `${DEVICON}/postgresql/postgresql-original.svg`,
   wordpress: `${DEVICON}/wordpress/wordpress-plain.svg`,
   'git/github': `${DEVICON}/git/git-original.svg`,
   git: `${DEVICON}/git/git-original.svg`,
