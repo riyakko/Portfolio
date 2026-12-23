@@ -89,26 +89,41 @@ export function ProjectDeck() {
             >
               {PROJECTS.map((project, index) => {
                 const isContain = project.imageFit === 'contain';
+                const targetRotate = prefersReduced ? 0 : project.scatter.rotate;
+                const targetX = prefersReduced
+                  ? index * 8 - 12
+                  : project.scatter.x * 0.55;
+                const targetY = prefersReduced ? 0 : project.scatter.y;
+
                 return (
                   <motion.div
                     key={project.id}
                     layoutId={`project-card-${project.id}`}
-                    initial={false}
-                    animate={{
-                      rotate: prefersReduced ? 0 : project.scatter.rotate,
-                      x: prefersReduced ? index * 8 - 12 : project.scatter.x * 0.55,
-                      y: prefersReduced ? 0 : project.scatter.y,
+                    initial={
+                      prefersReduced
+                        ? false
+                        : { opacity: 0, x: 0, y: 72, rotate: 0, scale: 0.88 }
+                    }
+                    whileInView={{
+                      opacity: 1,
+                      rotate: targetRotate,
+                      x: targetX,
+                      y: targetY,
                       scale: 1,
                     }}
+                    viewport={{ once: false, amount: 0.25 }}
                     whileHover={
                       prefersReduced
                         ? undefined
                         : {
-                            y: project.scatter.y - 10,
-                            rotate: project.scatter.rotate * 1.15,
+                            y: targetY - 10,
+                            rotate: targetRotate * 1.15,
                           }
                     }
-                    transition={transition}
+                    transition={{
+                      ...transition,
+                      delay: prefersReduced ? 0 : index * 0.085,
+                    }}
                     style={{ zIndex: index + 1 }}
                     className="absolute w-[240px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-solid)] shadow-[0_14px_34px_rgba(15,23,42,0.14)] sm:w-[270px]"
                   >

@@ -19,9 +19,9 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y, scale }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12, margin: '-48px 0px' }}
+      viewport={{ once: false, amount: 0.12 }}
       transition={{
-        duration: 0.48,
+        duration: 0.45,
         delay: delay / 1000,
         ease: EASE,
       }}
@@ -48,7 +48,7 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12, margin: '-48px 0px' }}
+      viewport={{ once: false, amount: 0.12 }}
       variants={{
         hidden: {},
         visible: {
@@ -80,7 +80,7 @@ export function StaggerItem({ children, className = '', y = 14 }) {
           opacity: 1,
           y: 0,
           scale: 1,
-          transition: { duration: 0.42, ease: EASE },
+          transition: { duration: 0.4, ease: EASE },
         },
       }}
       className={className}

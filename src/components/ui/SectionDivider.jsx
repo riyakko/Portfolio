@@ -11,8 +11,8 @@ export function SectionDivider() {
         <motion.div
           initial={{ scaleX: 0, opacity: 0.35 }}
           whileInView={{ scaleX: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: false, amount: 0.4 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="h-px w-full origin-left bg-[var(--border-subtle)]"
         />
       )}
