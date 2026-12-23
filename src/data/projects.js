@@ -57,25 +57,25 @@ export const PROJECTS = [
     scatter: { rotate: -3.5, x: -22, y: -12 },
   },
   {
-    id: 'dine-prime',
+    id: 'parallax',
     cardNumber: '03',
-    title: 'Dine Prime',
-    category: 'Full-Stack Platform',
-    summary: 'Full-stack restaurant reservation, ordering & kitchen display system.',
-    role: 'Full-Stack Developer & UI/UX Designer',
+    title: 'Parallax',
+    category: 'Interactive Web UI',
+    summary: 'Scroll-driven parallax storytelling experience with layered depth motion.',
+    role: 'Front-End Developer & UI Designer',
     year: '2025',
-    image: '/images/dine-prime-preview.svg',
+    image: '/images/parallax-preview.svg',
     description:
-      'An integrated dining platform connecting guest table reservations, digital menu ordering, and a live kitchen display view for smoother restaurant service.',
+      'An interactive, scroll-choreographed web experience featuring multi-layered depth planes, smooth GPU-composited transitions, and crisp editorial typography.',
     problem:
-      'Disconnected paper reservations and verbal kitchen handoffs caused table bottlenecks, order delays, and miscommunication during peak dining hours.',
+      'Static marketing and showcase pages often struggle to hold visitor attention or guide the eye smoothly through visual storytelling sections.',
     solution:
-      'Unified guest booking, digital ordering, and kitchen ticket queues into one responsive system with clear order statuses from table to kitchen pass.',
-    stack: ['React.js', 'Tailwind CSS', 'Supabase', 'Vite', 'Figma'],
+      'Built a responsive parallax interface using layered depth speeds, clean typography hierarchy, and smooth scroll-linked transforms that remain lightweight and respect reduced-motion preferences.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Tailwind CSS', 'Vite'],
     features: [
-      '3-step table reservation flow with live time-slot availability.',
-      'Filterable digital menu with cart summary and order customization.',
-      'Real-time Kitchen Display System (KDS) queue with ticket status updates.',
+      'Multi-plane depth scrolling with smooth GPU-accelerated transforms.',
+      'Responsive layout breakpoints that adapt gracefully on mobile and desktop.',
+      'Accessible motion handling that respects prefers-reduced-motion settings.',
     ],
     liveUrl: '', // Add live URL when deployed
     repoUrl: 'https://github.com/riyakko',

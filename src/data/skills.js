@@ -19,7 +19,7 @@ export const SKILLS = [
     levelPct: 92,
     summary:
       'Semantic document structure, accessible landmarks, SEO metadata, and clean form markup across every web project.',
-    projects: ["Millie's Munchies", 'TinigBayan', 'Dine Prime'],
+    projects: ["Millie's Munchies", 'TinigBayan', 'Parallax'],
   },
   {
     id: 'css',
@@ -33,7 +33,7 @@ export const SKILLS = [
     levelPct: 90,
     summary:
       'Responsive grid/flexbox architecture, custom design tokens, subtle keyframe transitions, and fluid typography.',
-    projects: ["Millie's Munchies", 'Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ["Millie's Munchies", 'Parallax', 'Interactive 3D Web Experiences'],
   },
   {
     id: 'javascript',
@@ -47,7 +47,7 @@ export const SKILLS = [
     levelPct: 80,
     summary:
       'Modern ES6+ application logic, asynchronous API calls, interactive DOM state, and modular frontend utilities.',
-    projects: ['TinigBayan', "Millie's Munchies", 'Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ['TinigBayan', "Millie's Munchies", 'Parallax', 'Interactive 3D Web Experiences'],
   },
   {
     id: 'react',
@@ -61,7 +61,7 @@ export const SKILLS = [
     levelPct: 82,
     summary:
       'Component-driven UI architecture, custom hooks, stateful modals, and smooth interactive interfaces.',
-    projects: ['TinigBayan', 'Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ['TinigBayan', 'Parallax', 'Interactive 3D Web Experiences'],
   },
   {
     id: 'tailwind',
@@ -75,7 +75,7 @@ export const SKILLS = [
     levelPct: 88,
     summary:
       'Utility-first styling for rapid, consistent spacing, crisp 1px borders, responsive breakpoints, and dual-theme tokens.',
-    projects: ['TinigBayan', 'Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ['TinigBayan', 'Parallax', 'Interactive 3D Web Experiences'],
   },
   {
     id: 'bootstrap',
@@ -103,7 +103,7 @@ export const SKILLS = [
     levelPct: 80,
     summary:
       'Instant HMR development workflow, optimized ES module production bundles, and environment variable configuration.',
-    projects: ['Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ['Parallax', 'Interactive 3D Web Experiences'],
   },
   {
     id: 'threejs',
@@ -201,7 +201,7 @@ export const SKILLS = [
     levelPct: 72,
     summary:
       'Postgres database tables, row-level security, auth flows, and realtime subscriptions for full-stack dashboards.',
-    projects: ['Dine Prime'],
+    projects: ['Parallax'],
   },
   {
     id: 'wordpress',
@@ -229,7 +229,7 @@ export const SKILLS = [
     levelPct: 80,
     summary:
       'Branching workflows, clean commit history, pull-request collaboration, and repository management.',
-    projects: ['TinigBayan', "Millie's Munchies", 'Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ['TinigBayan', "Millie's Munchies", 'Parallax', 'Interactive 3D Web Experiences'],
   },
   {
     id: 'figma',
@@ -243,7 +243,7 @@ export const SKILLS = [
     levelPct: 82,
     summary:
       'Wireframes, high-fidelity UI mockups, reusable component libraries, and clickable prototypes before writing code.',
-    projects: ['TinigBayan', "Millie's Munchies", 'Dine Prime'],
+    projects: ['TinigBayan', "Millie's Munchies", 'Parallax'],
   },
   {
     id: 'vercel',
@@ -257,6 +257,6 @@ export const SKILLS = [
     levelPct: 80,
     summary:
       'Zero-config Vite/React production deployments, preview branches, custom domains, and edge caching.',
-    projects: ['Dine Prime', 'Interactive 3D Web Experiences'],
+    projects: ['Parallax', 'Interactive 3D Web Experiences'],
   },
 ];
