@@ -6,23 +6,28 @@ import { Footer } from './components/sections/Footer';
 import { Hero } from './components/sections/Hero';
 import { Navbar } from './components/sections/Navbar';
 import { Toast } from './components/ui/Toast';
+import { useTheme } from './hooks/useTheme';
 import { useToast } from './hooks/useToast';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const { toast, showToast, dismiss } = useToast();
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#080c14] text-slate-100">
-      {/* Subtle, non-distracting static ambient backdrop */}
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
+      {/* Subtle, non-distracting static architectural backdrop */}
       <div
         className="pointer-events-none fixed inset-0 -z-10"
         aria-hidden="true"
       >
         <div className="ambient-grid absolute inset-0" />
-        <div className="absolute -top-32 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-sky-500/[0.07] blur-[120px]" />
+        <div
+          className="absolute -top-36 left-1/2 h-[440px] w-[760px] -translate-x-1/2 rounded-full blur-[120px]"
+          style={{ background: 'var(--aura-primary)' }}
+        />
       </div>
 
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
         <Hero />

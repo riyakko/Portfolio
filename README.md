@@ -1,80 +1,32 @@
-# Samantha Rianne T. Mariano 
+# Samantha Rianne T. Mariano — Portfolio
 
-## About Me
+A modern, airy personal portfolio built with **React**, **Vite**, and **Tailwind CSS**. Designed around generous whitespace, crisp `1px` borders, progressive disclosure modals, and restrained GPU-composited motion that respects `prefers-reduced-motion`.
 
-I am a passionate student and aspiring web developer from National University Dasmariñas. I specialize in building clean, responsive, and client-ready websites that help brands present themselves professionally online.
+## Getting Started
 
-My work focuses on clarity in design, strong visual presentation, and functional user-friendly systems. I combine front-end development, back-end logic, and database integration to create complete, practical solutions.
+```bash
+npm install
+npm run dev
+```
 
----
+Build for production:
 
-## What I Do
+```bash
+npm run build
+npm run preview
+```
 
-- Responsive Website Development  
-- UI/UX-Focused Design  
-- Full-Stack Web Development (HTML, CSS, JavaScript, PHP, MySQL)  
-- Database Design & Integration  
-- System-Based Projects (Dashboards, CRUD Systems)
+## Customization Guide
 
----
+- **Projects & Links**: Update `src/data/projects.js` (title, summary, impact, architecture notes, stack, `liveUrl`, `repoUrl`, and thumbnail path in `public/images/`).
+- **Skills & Stack**: Update `src/data/skills.js`.
+- **Profile, Bio & Resume**: Update `src/data/profile.js`. Drop your resume PDF into `public/resume.pdf` and set `resumeUrl: '/resume.pdf'`.
+- **In-Page Contact Form (Web3Forms)**:
+  1. Get a free access key at [web3forms.com](https://web3forms.com/).
+  2. Copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY=your-key`.
+  3. Without a key configured, the form automatically falls back to `mailto:`.
 
-## Featured Projects
+## Deployment
 
-### CargoConnect (Ongoing)
-A logistics and cargo management system.
-
-Features:
-- Booking system  
-- Shipment tracking  
-- Dashboard analytics  
-- Manifest management  
-
-Tech Stack: HTML, CSS, JavaScript, PHP, MySQL  
-
----
-
-### GrowBit
-A system focused on environmental awareness and tracking initiatives.
-
-Tech Stack: Java, Web Technologies  
-
----
-
-### ISKOnek
-A student management system with authentication and database integration.
-
-Features:
-- Login authentication  
-- Enrollment system  
-- Student dashboard  
-- Database integration  
-
-Tech Stack: Java Swing, SQLite / Apache Derby  
-
----
-
-## Technologies
-
-- Frontend: HTML, CSS, JavaScript, Bootstrap  
-- Backend: PHP  
-- Database: MySQL, SQLite  
-- Tools: VS Code, Git  
-
----
-
-## Objective
-
-To help businesses, organizations, and individuals build credibility online through clear, responsive, and effective web solutions.
-
----
-
-## Contact
-
-- Email: sammariano102606@gmail.com  
-- Phone: 09524867450  
-
----
-
-## Availability
-
-Open for freelance websites and client projects
+- **Vercel**: Import this repository on Vercel — Vite is auto-detected and `vercel.json` is preconfigured. Add `VITE_WEB3FORMS_KEY` in Project Settings → Environment Variables.
+- **Netlify**: Connect the repo with build command `npm run build` and publish directory `dist`.

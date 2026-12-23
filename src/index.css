@@ -3,38 +3,118 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
-  --color-canvas: #080c14;
-  --color-surface: #0e1420;
-  --color-surface-elevated: #131b2b;
-  --color-neon-sky: #38bdf8;
-  --color-neon-teal: #2dd4bf;
+/* ── THEME TOKENS ────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg: #070b12;
+  --surface: rgba(14, 20, 32, 0.84);
+  --surface-solid: #0d1320;
+  --surface-subtle: rgba(255, 255, 255, 0.03);
+  --surface-hover: #111928;
+  --nav-bg: rgba(7, 11, 18, 0.78);
+  --backdrop: rgba(4, 7, 13, 0.8);
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #64748b;
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #38bdf8;
+  --accent-text: #bae6fd;
+  --accent-bg: rgba(56, 189, 248, 0.14);
+  --accent-bg-hover: rgba(56, 189, 248, 0.22);
+  --accent-border: rgba(56, 189, 248, 0.38);
+
+  --accent-2: #2dd4bf;
+  --accent-2-text: #5eead4;
+  --accent-2-bg: rgba(45, 212, 191, 0.1);
+  --accent-2-border: rgba(45, 212, 191, 0.28);
+
+  --grid-line: rgba(148, 163, 184, 0.045);
+  --aura-primary: rgba(56, 189, 248, 0.09);
+  --aura-secondary: rgba(45, 212, 191, 0.07);
+}
+
+[data-theme="light"] {
+  --bg: #f6f4ef;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --surface-subtle: rgba(15, 23, 42, 0.035);
+  --surface-hover: #ffffff;
+  --nav-bg: rgba(246, 244, 239, 0.84);
+  --backdrop: rgba(15, 23, 42, 0.48);
+
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #526072;
+  --faint: #64748b;
+
+  --border: rgba(15, 23, 42, 0.1);
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --accent: #0284c7;
+  --accent-text: #0369a1;
+  --accent-bg: rgba(2, 132, 199, 0.1);
+  --accent-bg-hover: rgba(2, 132, 199, 0.16);
+  --accent-border: rgba(2, 132, 199, 0.32);
+
+  --accent-2: #0d9488;
+  --accent-2-text: #0f766e;
+  --accent-2-bg: rgba(13, 148, 136, 0.1);
+  --accent-2-border: rgba(13, 148, 136, 0.28);
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --aura-primary: rgba(2, 132, 199, 0.08);
+  --aura-secondary: rgba(13, 148, 136, 0.07);
 }
 
 @layer base {
   html {
-    background-color: #080c14;
-    color: #f1f5f9;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: var(--font-sans);
     scroll-padding-top: 5.5rem;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
   }
 
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
   }
+
+  ::selection {
+    background: var(--accent-bg-hover);
+    color: var(--text);
+  }
 }
 
-/* Subtle static ambient backdrop (no distracting animation loops) */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle static architectural backdrop */
 .ambient-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 40%, transparent 100%);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 35%, transparent 100%);
 }
 
-/* GPU-composited reveal & modal transitions */
+/* GPU-composited modal & toast keyframes */
 @keyframes modalFadeIn {
   from {
     opacity: 0;
@@ -78,7 +158,6 @@
   animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Respect user motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

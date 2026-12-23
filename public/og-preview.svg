@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080c14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="ogGlow" cx="65%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <rect width="1200" height="630" fill="url(#ogGlow)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#0d1422" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.09"/>
+
+  <circle cx="106" cy="114" r="6" fill="#38bdf8"/>
+  <text x="126" y="120" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">SR.Mariano</text>
+
+  <rect x="100" y="182" width="320" height="36" rx="18" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.3"/>
+  <text x="260" y="205" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="14">WEB &amp; MOBILE DEVELOPER · UI DESIGNER</text>
+
+  <text x="100" y="294" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="56" font-weight="800">Samantha Rianne</text>
+  <text x="100" y="362" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="56" font-weight="800">T. Mariano</text>
+
+  <text x="100" y="424" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="24">Crafting clean, reliable digital products with clarity and restraint.</text>
+
+  <rect x="100" y="486" width="112" height="36" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="156" y="509" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="14">React</text>
+
+  <rect x="226" y="486" width="144" height="36" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="298" y="509" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="14">Tailwind CSS</text>
+
+  <rect x="384" y="486" width="136" height="36" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="452" y="509" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="14">Full-Stack</text>
+</svg>

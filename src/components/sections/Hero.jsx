@@ -1,4 +1,4 @@
-import { ArrowDownRight, Mail } from 'lucide-react';
+import { ArrowDownRight, FileText, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { Reveal } from '../ui/Reveal';
 
@@ -6,70 +6,136 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1160px] px-6 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28"
+      className="relative mx-auto max-w-[1160px] px-6 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left: concise copy & actions */}
+      <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        {/* Left: editorial title-page typography & actions */}
         <Reveal className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-teal-400/[0.08] px-3.5 py-1 text-xs font-medium text-teal-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" />
-            {PROFILE.availability}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-2-border)] bg-[var(--accent-2-bg)] px-3.5 py-1 text-xs font-medium text-[var(--accent-2-text)]">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[var(--accent-2)]"
+                aria-hidden="true"
+              />
+              {PROFILE.availability}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--faint)]">
+              Edition · 2025
+            </span>
           </div>
 
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            {PROFILE.headline}
+          <h1 className="mt-7 text-4xl font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.06]">
+            Crafting digital products with{' '}
+            <span className="font-editorial bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] bg-clip-text text-[1.12em] font-normal italic text-transparent">
+              clarity
+            </span>{' '}
+            &amp;{' '}
+            <span className="font-editorial bg-gradient-to-r from-[var(--accent-2)] to-[var(--accent)] bg-clip-text text-[1.12em] font-normal italic text-transparent">
+              restraint
+            </span>
+            .
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
             {PROFILE.valueProposition}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 rounded-full border border-sky-400/45 bg-sky-400/15 px-6 py-3 text-sm font-semibold text-sky-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/70 hover:bg-sky-400/25"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-6 py-3 text-sm font-semibold text-[var(--accent-text)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-bg-hover)]"
             >
               View Projects
-              <ArrowDownRight className="h-4 w-4 text-sky-300" aria-hidden="true" />
+              <ArrowDownRight className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             </a>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-6 py-3 text-sm font-medium text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.2] hover:bg-white/[0.06]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-6 py-3 text-sm font-medium text-[var(--text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
             >
-              <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
               Contact
             </a>
+
+            {PROFILE.resumeUrl && (
+              <a
+                href={PROFILE.resumeUrl}
+                target={PROFILE.resumeUrl.startsWith('mailto:') ? undefined : '_blank'}
+                rel={PROFILE.resumeUrl.startsWith('mailto:') ? undefined : 'noreferrer'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium text-[var(--muted)] transition-colors duration-200 hover:text-[var(--accent)]"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Resume
+              </a>
+            )}
+          </div>
+
+          {/* Quiet editorial signature line */}
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-6 font-mono text-xs text-[var(--faint)]">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              {PROFILE.location}
+            </span>
+            <span>BSIT · Mobile &amp; Web Applications</span>
           </div>
         </Reveal>
 
-        {/* Right: clean focal portrait element */}
+        {/* Right: signature architectural portrait frame */}
         <Reveal delay={100} className="lg:col-span-5">
-          <div className="relative mx-auto max-w-[340px] lg:ml-auto lg:mr-0">
-            {/* Subtle restrained accent halo */}
+          <div className="relative mx-auto max-w-[350px] lg:ml-auto lg:mr-0">
+            {/* Subtle offset architectural ghost frame */}
             <div
-              className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-sky-400/30 via-white/[0.06] to-teal-400/25 opacity-70"
+              className="pointer-events-none absolute -right-3 -bottom-3 h-full w-full rounded-[26px] border border-[var(--accent-border)] opacity-55"
               aria-hidden="true"
             />
-            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0e1420] p-3">
-              <div className="aspect-[4/4.3] overflow-hidden rounded-2xl border border-white/[0.06] bg-slate-900">
+
+            {/* Delicate corner registration marks */}
+            <span
+              className="pointer-events-none absolute -top-5 -left-5 font-mono text-xs text-[var(--faint)] select-none"
+              aria-hidden="true"
+            >
+              +
+            </span>
+            <span
+              className="pointer-events-none absolute -right-6 -bottom-6 font-mono text-xs text-[var(--accent)] select-none"
+              aria-hidden="true"
+            >
+              +
+            </span>
+
+            {/* Soft static ambient glow behind portrait */}
+            <div
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-full blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(circle, var(--aura-primary) 0%, var(--aura-secondary) 55%, transparent 75%)',
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Main gallery mat card */}
+            <div className="relative overflow-hidden rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-3 backdrop-blur-md">
+              <div className="relative aspect-[4/4.5] overflow-hidden rounded-[18px] border border-[var(--border-subtle)] bg-[var(--surface-solid)]">
                 <img
                   src={PROFILE.portrait}
                   alt={PROFILE.name}
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02]"
                 />
-              </div>
-
-              <div className="mt-3 flex items-center justify-between px-1.5 py-1">
-                <div>
-                  <p className="text-sm font-semibold text-slate-100">
-                    {PROFILE.shortName}
-                  </p>
-                  <p className="font-mono text-xs text-slate-400">{PROFILE.role}</p>
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute right-3 bottom-3 left-3 flex items-end justify-between rounded-xl border border-white/15 bg-black/45 px-3.5 py-2.5 backdrop-blur-md">
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      {PROFILE.shortName}
+                    </p>
+                    <p className="font-mono text-[11px] text-slate-200/85">
+                      {PROFILE.role}
+                    </p>
+                  </div>
+                  <span className="h-2 w-2 rounded-full bg-teal-400" aria-hidden="true" />
                 </div>
-                <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-slate-400">
-                  PH
-                </span>
               </div>
             </div>
           </div>

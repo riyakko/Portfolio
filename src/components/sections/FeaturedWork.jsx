@@ -20,7 +20,7 @@ export function FeaturedWork() {
   return (
     <section
       id="work"
-      className="mx-auto max-w-[1160px] border-t border-white/[0.06] px-6 py-20 sm:px-8 sm:py-28"
+      className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
     >
       <Reveal>
         <SectionHeading

@@ -26,8 +26,9 @@ export const PROJECTS = [
     tags: ['React', 'Tailwind CSS', 'REST API'],
     stack: ['React', 'Tailwind CSS', 'Node.js', 'MySQL', 'REST API'],
     role: 'Full-Stack Developer & Product Designer',
+    impact: 'Streamlines resident reporting and status transparency without manual follow-ups.',
     year: '2025',
-    image: '/images/LANDING PAGE.png',
+    image: '/images/tinigbayan-preview.svg',
     architecture:
       'Modular client-server architecture separating citizen submission flows from barangay/LGU moderation queues. Designed with optimistic UI updates, structured ticket states, and mobile-first form validation for low-bandwidth access.',
     highlights: [
@@ -47,6 +48,7 @@ export const PROJECTS = [
     tags: ['JavaScript', 'UI Design', 'Storefront'],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI', 'Brand System'],
     role: 'Front-End Developer & Brand Designer',
+    impact: 'Gave a local bakery a cohesive digital storefront for browsing and direct orders.',
     year: '2025',
     image: '/images/BRAND LOGO.png',
     imageFit: 'contain',
@@ -69,8 +71,9 @@ export const PROJECTS = [
     tags: ['React', 'UI/UX', 'Mobile-First'],
     stack: ['React', 'Tailwind CSS', 'Figma', 'Firebase / REST'],
     role: 'UI/UX Designer & Front-End Developer',
+    impact: 'Cuts table booking down to a focused 3-step mobile flow with instant menu browsing.',
     year: '2025',
-    image: '/images/SOCIAL MEDIA.png',
+    image: '/images/dine-prime-preview.svg',
     architecture:
       'Component-driven reservation flow built around instant availability checks, curated menu previews, and clean state transitions between browsing, party selection, and booking confirmation.',
     highlights: [
@@ -90,6 +93,7 @@ export const PROJECTS = [
     tags: ['PHP', 'MySQL', 'Bootstrap'],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'PHP', 'MySQL'],
     role: 'Front-End Developer & System Designer',
+    impact: 'Established a credible online presence and centralized shipment booking workflows.',
     year: '2024',
     image: '/images/CARGO CONNECT.png',
     architecture:
@@ -111,6 +115,7 @@ export const PROJECTS = [
     tags: ['PHP', 'MySQL', 'CRUD'],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
     role: 'Full-Stack Developer',
+    impact: 'Centralized student records and replaced manual enrollment tracking steps.',
     year: '2024',
     image: '/images/ISKONEK.png',
     architecture:
@@ -132,6 +137,7 @@ export const PROJECTS = [
     tags: ['Java', 'XML', 'MySQL'],
     stack: ['Java', 'XML', 'PHP', 'MySQL'],
     role: 'Lead Developer',
+    impact: 'Turned daily habit logs into clear streak visuals and actionable profile goals.',
     year: '2024',
     image: '/images/GROWBIT.jpg',
     architecture:

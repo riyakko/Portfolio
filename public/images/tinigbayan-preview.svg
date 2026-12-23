@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0f1b2d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+
+  <!-- Minimal app window -->
+  <rect x="64" y="48" width="672" height="404" rx="18" fill="#0d1524" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="64" y="48" width="672" height="42" rx="18" fill="#111c30"/>
+  <circle cx="90" cy="69" r="5" fill="#334155"/>
+  <circle cx="108" cy="69" r="5" fill="#334155"/>
+  <circle cx="126" cy="69" r="5" fill="#334155"/>
+  <text x="156" y="74" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13" font-weight="600">TinigBayan · Community Issue Triage</text>
+  <rect x="614" y="59" width="98" height="20" rx="10" fill="#2dd4bf" fill-opacity="0.15" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <text x="663" y="73" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="10">LIVE QUEUE</text>
+
+  <!-- Left column: report feed -->
+  <rect x="92" y="114" width="388" height="86" rx="12" fill="#131e33" stroke="#38bdf8" stroke-opacity="0.28"/>
+  <rect x="110" y="132" width="76" height="18" rx="9" fill="#38bdf8" fill-opacity="0.16"/>
+  <text x="148" y="144" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9">IN PROGRESS</text>
+  <text x="110" y="170" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Streetlight Outage — Zone 4</text>
+  <text x="110" y="188" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Assigned to Barangay Engineering · Updated 12m ago</text>
+
+  <rect x="92" y="216" width="388" height="86" rx="12" fill="#111a2c" stroke="#ffffff" stroke-opacity="0.07"/>
+  <rect x="110" y="234" width="66" height="18" rx="9" fill="#2dd4bf" fill-opacity="0.16"/>
+  <text x="143" y="246" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="9">RESOLVED</text>
+  <text x="110" y="272" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Drainage Clearing Request</text>
+  <text x="110" y="290" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Verified with photo proof · 42 resident upvotes</text>
+
+  <rect x="92" y="318" width="388" height="106" rx="12" fill="#111a2c" stroke="#ffffff" stroke-opacity="0.07"/>
+  <text x="110" y="348" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Resolution Timeline</text>
+  <line x1="120" y1="382" x2="452" y2="382" stroke="#1e293b" stroke-width="3"/>
+  <line x1="120" y1="382" x2="336" y2="382" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="120" cy="382" r="6" fill="#2dd4bf"/>
+  <circle cx="228" cy="382" r="6" fill="#2dd4bf"/>
+  <circle cx="336" cy="382" r="6" fill="#38bdf8"/>
+  <circle cx="452" cy="382" r="6" fill="#334155"/>
+  <text x="120" y="405" fill="#94a3b8" font-family="monospace" font-size="9">SUBMITTED</text>
+  <text x="206" y="405" fill="#94a3b8" font-family="monospace" font-size="9">TRIAGED</text>
+  <text x="308" y="405" fill="#7dd3fc" font-family="monospace" font-size="9">DISPATCHED</text>
+  <text x="424" y="405" fill="#64748b" font-family="monospace" font-size="9">CLOSED</text>
+
+  <!-- Right column: mobile quick submit preview -->
+  <rect x="504" y="114" width="204" height="310" rx="18" fill="#0b1220" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="578" y="126" width="56" height="5" rx="2.5" fill="#1e293b"/>
+  <text x="524" y="160" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">New Report</text>
+  <rect x="524" y="176" width="164" height="32" rx="8" fill="#131e33" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="536" y="196" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Category: Utilities</text>
+  <rect x="524" y="220" width="164" height="68" rx="8" fill="#131e33" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="536" y="242" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Location &amp; notes...</text>
+  <rect x="524" y="302" width="164" height="44" rx="8" fill="#111a2c" stroke="#38bdf8" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+  <text x="606" y="328" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="10">+ Attach Photo</text>
+  <rect x="524" y="364" width="164" height="38" rx="19" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="606" y="387" text-anchor="middle" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Submit Ticket</text>
+</svg>

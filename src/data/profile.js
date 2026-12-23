@@ -9,6 +9,9 @@ export const PROFILE = {
     'BSIT developer at National University Dasmariñas building responsive web platforms, full-stack systems, and interfaces that feel effortless to use.',
   portrait: '/images/PORTFOLIO IMG.jpg',
   email: 'sammariano2345@gmail.com',
+  // Drop your resume PDF into /public/resume.pdf and update this path to '/resume.pdf'
+  resumeUrl:
+    'mailto:sammariano2345@gmail.com?subject=Resume%20Request&body=Hi%20Samantha%2C%20I%27d%20like%20to%20request%20a%20copy%20of%20your%20resume.',
   location: 'Cavite, Philippines',
   socials: [
     {

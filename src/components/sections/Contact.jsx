@@ -1,25 +1,29 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Loader2, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+
 export function Contact({ onNotify }) {
   const [copied, setCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
     message: '',
+    botcheck: '',
   });
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      onNotify('Email copied to clipboard');
+      onNotify('Email copied to clipboard', 'success');
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      onNotify(`Email: ${PROFILE.email}`);
+      onNotify(`Email: ${PROFILE.email}`, 'success');
     }
   };
 
@@ -28,26 +32,60 @@ export function Contact({ onNotify }) {
     setFormState((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
+
+    if (!name || !email || !message) return;
+
+    if (WEB3FORMS_KEY) {
+      setIsSubmitting(true);
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Portfolio Inquiry from ${name}`,
+            from_name: name,
+            name,
+            email,
+            message,
+            botcheck: formState.botcheck,
+          }),
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || 'Failed to send message');
+        }
+
+        onNotify('Message sent! Thanks for reaching out.', 'success');
+        setFormState({ name: '', email: '', message: '', botcheck: '' });
+      } catch {
+        onNotify('Could not send right now. Try copying the email instead.', 'error');
+      } finally {
+        setIsSubmitting(false);
+      }
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name.trim()}`);
-    const body = encodeURIComponent(
-      `Name: ${formState.name.trim()}\nEmail: ${formState.email.trim()}\n\n${formState.message.trim()}`
-    );
-
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
     window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    onNotify('Opening your email client with your message');
-    setFormState({ name: '', email: '', message: '' });
+    onNotify('Opening your email client with your message', 'success');
+    setFormState({ name: '', email: '', message: '', botcheck: '' });
   };
 
   return (
     <section
       id="contact"
-      className="mx-auto max-w-[1160px] border-t border-white/[0.06] px-6 py-20 sm:px-8 sm:py-28"
+      className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left: direct copyable email & links */}
@@ -63,26 +101,26 @@ export function Contact({ onNotify }) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0e1420]/90 px-4 py-3.5 text-left transition-all duration-200 hover:border-sky-400/35"
+              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 text-left transition-all duration-200 hover:border-[var(--accent-border)]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--faint)]">
                     Direct Email
                   </p>
-                  <p className="truncate text-sm font-medium text-slate-100">
+                  <p className="truncate text-sm font-medium text-[var(--text)]">
                     {PROFILE.email}
                   </p>
                 </div>
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition-colors group-hover:border-sky-400/35 group-hover:text-sky-200">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]">
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-teal-400" />
+                    <Check className="h-3.5 w-3.5 text-[var(--accent-2)]" />
                     Copied
                   </>
                 ) : (
@@ -102,14 +140,14 @@ export function Contact({ onNotify }) {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0e1420]/70 px-4 py-3 text-sm transition-all duration-200 hover:border-sky-400/30 hover:bg-[#111928]"
+                  className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm transition-all duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
                 >
                   <div>
-                    <p className="font-medium text-slate-100">{social.label}</p>
-                    <p className="font-mono text-xs text-slate-400">{social.handle}</p>
+                    <p className="font-medium text-[var(--text)]">{social.label}</p>
+                    <p className="font-mono text-xs text-[var(--muted)]">{social.handle}</p>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-400"
+                    className="h-4 w-4 text-[var(--faint)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
                     aria-hidden="true"
                   />
                 </a>
@@ -122,13 +160,25 @@ export function Contact({ onNotify }) {
         <Reveal delay={80} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-white/[0.08] bg-[#0e1420]/80 p-6 sm:p-8"
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
           >
+            {/* Hidden spam honeypot */}
+            <input
+              type="text"
+              name="botcheck"
+              value={formState.botcheck}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
+
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-xs uppercase tracking-wider text-slate-400"
+                  className="block font-mono text-xs uppercase tracking-wider text-[var(--muted)]"
                 >
                   Name
                 </label>
@@ -137,17 +187,18 @@ export function Contact({ onNotify }) {
                   name="name"
                   type="text"
                   required
+                  disabled={isSubmitting}
                   value={formState.name}
                   onChange={handleChange}
                   placeholder="Your name"
-                  className="mt-2 w-full rounded-xl border border-white/[0.08] bg-[#080c14]/90 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-sky-400/50 focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--faint)] transition-colors focus:border-[var(--accent-border)] focus:outline-none disabled:opacity-60"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-xs uppercase tracking-wider text-slate-400"
+                  className="block font-mono text-xs uppercase tracking-wider text-[var(--muted)]"
                 >
                   Email
                 </label>
@@ -156,10 +207,11 @@ export function Contact({ onNotify }) {
                   name="email"
                   type="email"
                   required
+                  disabled={isSubmitting}
                   value={formState.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="mt-2 w-full rounded-xl border border-white/[0.08] bg-[#080c14]/90 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-sky-400/50 focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--faint)] transition-colors focus:border-[var(--accent-border)] focus:outline-none disabled:opacity-60"
                 />
               </div>
             </div>
@@ -167,7 +219,7 @@ export function Contact({ onNotify }) {
             <div className="mt-5">
               <label
                 htmlFor="contact-message"
-                className="block font-mono text-xs uppercase tracking-wider text-slate-400"
+                className="block font-mono text-xs uppercase tracking-wider text-[var(--muted)]"
               >
                 Message
               </label>
@@ -176,21 +228,32 @@ export function Contact({ onNotify }) {
                 name="message"
                 rows={4}
                 required
+                disabled={isSubmitting}
                 value={formState.message}
                 onChange={handleChange}
                 placeholder="Tell me about your project, timeline, or idea..."
-                className="mt-2 w-full resize-none rounded-xl border border-white/[0.08] bg-[#080c14]/90 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-sky-400/50 focus:outline-none"
+                className="mt-2 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--faint)] transition-colors focus:border-[var(--accent-border)] focus:outline-none disabled:opacity-60"
               />
             </div>
 
             <div className="mt-6 flex items-center justify-between gap-4">
-              <p className="text-xs text-slate-500">Usually replies within 24 hours.</p>
+              <p className="text-xs text-[var(--faint)]">Usually replies within 24 hours.</p>
               <button
                 type="submit"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-sky-400/45 bg-sky-400/15 px-5 py-2.5 text-sm font-semibold text-sky-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/70 hover:bg-sky-400/25"
+                disabled={isSubmitting}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-text)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
-                <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                {isSubmitting ? (
+                  <>
+                    Sending...
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                )}
               </button>
             </div>
           </form>

@@ -4,6 +4,7 @@ import { CAPABILITY_GROUPS, SKILL_CATEGORIES } from '../../data/skills';
 import { FilterBar } from '../ui/FilterBar';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
+import { TechBadge } from '../ui/TechBadge';
 
 const CATEGORY_ICONS = {
   Frontend: Layout,
@@ -23,7 +24,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="mx-auto max-w-[1160px] border-t border-white/[0.06] px-6 py-20 sm:px-8 sm:py-28"
+      className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
     >
       <Reveal>
         <SectionHeading
@@ -54,35 +55,32 @@ export function Capabilities() {
 
           return (
             <Reveal key={group.id} delay={Math.min(index * 50, 150)}>
-              <div className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#0e1420]/80 p-6 transition-colors duration-200 hover:border-sky-400/25">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+              <div className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)]">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent)]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-base font-semibold text-[var(--text)]">
+                      {group.category}
+                    </h3>
                   </div>
-                  <h3 className="text-base font-semibold text-slate-100">
-                    {group.category}
-                  </h3>
+                  <span className="font-mono text-[11px] text-[var(--faint)]">
+                    {group.skills.length}
+                  </span>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
                   {group.description}
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <span
+                    <TechBadge
                       key={skill.name}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.025] px-2.5 py-1 text-xs font-medium text-slate-200"
-                    >
-                      {skill.name}
-                      {skill.level === 'Certified' && (
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-teal-400"
-                          title="Certified"
-                          aria-label="Certified"
-                        />
-                      )}
-                    </span>
+                      name={skill.name}
+                      certified={skill.level === 'Certified'}
+                    />
                   ))}
                 </div>
               </div>
@@ -90,6 +88,14 @@ export function Capabilities() {
           );
         })}
       </div>
+
+      <p className="mt-6 flex items-center gap-2 font-mono text-xs text-[var(--faint)]">
+        <span
+          className="h-1.5 w-1.5 rounded-full bg-[var(--accent-2)]"
+          aria-hidden="true"
+        />
+        Indicates verified certification
+      </p>
     </section>
   );
 }
