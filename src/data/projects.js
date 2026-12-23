@@ -64,7 +64,7 @@ export const PROJECTS = [
     summary: 'Turn lecture notes & PDFs into study guides, 3D flashcards, quizzes & an AI tutor.',
     role: 'Full-Stack Developer & UI Designer',
     year: '2025',
-    image: '/images/parallax-preview.svg',
+    image: '/images/parallax-preview.png',
     description:
       'An AI study companion that turns lecture notes, readings, and PDFs into a complete study kit — including a structured study guide, 3D flip flashcards, a practice quiz with active-recall (cloze) mode, and an AI study tutor grounded in your material.',
     problem:
