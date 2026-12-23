@@ -9,21 +9,19 @@ export const PROFILE = {
   email: 'sammariano2345@gmail.com',
   // Drop your resume PDF into /public/resume.pdf and update this path to '/resume.pdf'
   resumeUrl:
-    'mailto:sammariano2345@gmail.com?subject=Resume%20Request&body=Hi%20Samantha%2C%20I%27d%20like%20to%20request%20a%20copy%20of%20your%20resume.',
+    '/resume.pdf',
   location: 'Cavite, Philippines',
   socials: [
     {
       id: 'linkedin',
       label: 'LinkedIn',
       handle: 'Samantha Rianne Mariano',
-      // Replace with your exact LinkedIn profile URL
-      href: 'www.linkedin.com/in/samantha-rianne-mariano-430aa5406',
+      href: 'https://www.linkedin.com/in/samantha-rianne-mariano-430aa5406',
     },
     {
       id: 'onlinejobs',
       label: 'OnlineJobs.ph',
       handle: 'Hire on OnlineJobs.ph',
-      // Replace with your exact OnlineJobs.ph jobseeker profile URL
       href: 'https://www.onlinejobs.ph/jobseekers/info/4957165',
     },
     {
