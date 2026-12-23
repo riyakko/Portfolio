@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Code2 } from 'lucide-react';
+import { Code2, Sparkles } from 'lucide-react';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
@@ -51,6 +51,11 @@ export function TechBadge({ name, className = '' }) {
           className={`h-[15px] w-[15px] shrink-0 object-contain ${
             needsDarkInvert ? '[html[data-theme=dark]_&]:invert' : ''
           }`}
+        />
+      ) : key.includes('gemini') ? (
+        <Sparkles
+          className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+          aria-hidden="true"
         />
       ) : (
         <Code2

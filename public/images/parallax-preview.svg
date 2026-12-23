@@ -1,45 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
   <defs>
-    <linearGradient id="pBg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#08111f"/>
-      <stop offset="100%" stop-color="#0f1d32"/>
+    <linearGradient id="pxBg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09111f"/>
+      <stop offset="100%" stop-color="#111d32"/>
     </linearGradient>
-    <radialGradient id="pGlow" cx="52%" cy="32%" r="55%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.24"/>
+    <radialGradient id="pxGlow" cx="65%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
       <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="ridge1" x1="0" y1="240" x2="0" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#0c192c" stop-opacity="0.95"/>
-    </linearGradient>
-    <linearGradient id="ridge2" x1="0" y1="300" x2="0" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#081322" stop-opacity="0.98"/>
-    </linearGradient>
   </defs>
 
-  <rect width="800" height="500" fill="url(#pBg)"/>
-  <rect width="800" height="500" fill="url(#pGlow)"/>
+  <rect width="800" height="500" fill="url(#pxBg)"/>
+  <rect width="800" height="500" fill="url(#pxGlow)"/>
 
-  <!-- Layered parallax depth horizons -->
-  <path d="M0 320 Q180 235 380 285 T800 250 L800 500 L0 500 Z" fill="url(#ridge1)"/>
-  <path d="M0 375 Q220 295 440 355 T800 320 L800 500 L0 500 Z" fill="url(#ridge2)"/>
-  <path d="M0 430 Q260 385 520 420 T800 395 L800 500 L0 500 Z" fill="#070d18"/>
+  <!-- App shell -->
+  <rect x="52" y="44" width="696" height="412" rx="18" fill="#0d1524" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="52" y="44" width="696" height="42" rx="18" fill="#121d31"/>
+  <text x="80" y="70" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Parallax</text>
+  <text x="148" y="70" fill="#5eead4" font-family="monospace" font-size="11">AI Study Companion</text>
+  <rect x="614" y="55" width="112" height="20" rx="10" fill="#2dd4bf" fill-opacity="0.14" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <text x="670" y="69" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="9">GEMINI + LOCAL</text>
 
-  <!-- Floating parallax depth cards -->
-  <rect x="92" y="106" width="236" height="128" rx="16" fill="#0d1728" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.32"/>
-  <text x="114" y="138" fill="#5eead4" font-family="monospace" font-size="10">LAYER 01 · DEPTH 0.25x</text>
-  <text x="114" y="170" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Parallax</text>
-  <text x="114" y="196" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Multi-plane scroll choreography</text>
+  <!-- Left: 3D Flip Flashcard + Active-Recall Cloze -->
+  <rect x="80" y="110" width="350" height="162" rx="14" fill="#131f36" stroke="#38bdf8" stroke-opacity="0.32"/>
+  <text x="102" y="138" fill="#7dd3fc" font-family="monospace" font-size="10">3D FLIP FLASHCARD · 04 / 18</text>
+  <text x="102" y="174" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="17" font-weight="700">What is Active Recall?</text>
+  <text x="102" y="200" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Retrieving concepts from memory via</text>
+  <text x="102" y="218" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">cloze prompts instead of passive re-reading.</text>
+  <rect x="102" y="236" width="94" height="22" rx="11" fill="#38bdf8" fill-opacity="0.18"/>
+  <text x="149" y="251" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9">FLIP CARD ↻</text>
 
-  <rect x="448" y="148" width="260" height="124" rx="16" fill="#0d1728" fill-opacity="0.82" stroke="#2dd4bf" stroke-opacity="0.35"/>
-  <text x="470" y="178" fill="#7dd3fc" font-family="monospace" font-size="10">LAYER 02 · DEPTH 0.65x</text>
-  <rect x="470" y="196" width="184" height="10" rx="5" fill="#1e293b"/>
-  <rect x="470" y="196" width="128" height="10" rx="5" fill="#2dd4bf" fill-opacity="0.8"/>
-  <text x="470" y="238" fill="#cbd5e1" font-family="monospace" font-size="11">GPU transform · 60 FPS</text>
+  <rect x="80" y="290" width="350" height="140" rx="14" fill="#101a2d" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="102" y="318" fill="#5eead4" font-family="monospace" font-size="10">CLOZE PRACTICE QUIZ</text>
+  <text x="102" y="348" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">The local extractor generates reviewers</text>
+  <text x="102" y="370" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">directly inside the [  browser  ] with zero setup.</text>
+  <rect x="102" y="392" width="126" height="22" rx="11" fill="#2dd4bf" fill-opacity="0.16"/>
+  <text x="165" y="407" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="9">CHECK ANSWER ✓</text>
 
-  <!-- Minimal top bar -->
-  <rect x="44" y="38" width="166" height="30" rx="15" fill="#0b1322" fill-opacity="0.82" stroke="#ffffff" stroke-opacity="0.12"/>
-  <text x="127" y="57" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">PARALLAX · SCROLL UI</text>
+  <!-- Right: Grounded AI Study Tutor -->
+  <rect x="450" y="110" width="270" height="320" rx="14" fill="#101a2d" stroke="#2dd4bf" stroke-opacity="0.26"/>
+  <text x="472" y="138" fill="#5eead4" font-family="monospace" font-size="10">GROUNDED AI TUTOR</text>
+  <rect x="472" y="156" width="226" height="58" rx="10" fill="#17243d"/>
+  <text x="486" y="180" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Explain chapter 3 key terms</text>
+  <text x="486" y="198" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">from my uploaded PDF notes.</text>
+
+  <rect x="472" y="228" width="226" height="122" rx="10" fill="#0c1526" stroke="#2dd4bf" stroke-opacity="0.24"/>
+  <text x="486" y="252" fill="#5eead4" font-family="monospace" font-size="9">SOURCE: LECTURE_03.PDF</text>
+  <text x="486" y="276" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">1. Structured Study Guide</text>
+  <text x="486" y="296" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">2. 3D Flip Flashcards</text>
+  <text x="486" y="316" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">3. Active-Recall Cloze Quiz</text>
+  <text x="486" y="336" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Ready to test your recall?</text>
+
+  <rect x="472" y="370" width="226" height="38" rx="10" fill="#09111f" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="488" y="393" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Ask anything about your notes...</text>
 </svg>
