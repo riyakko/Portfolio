@@ -9,7 +9,7 @@ import { SkillModal } from '../ui/SkillModal';
 const INVERT_IN_DARK = new Set(['threejs', 'vercel']);
 
 export function TechKeyboard() {
-  const [activeSkill, setActiveSkill] = useState(SKILLS[3]); // Default highlight: React.js
+  const [activeSkill, setActiveSkill] = useState(SKILLS[3]); // Default: React.js
   const [selectedSkill, setSelectedSkill] = useState(null);
 
   return (
@@ -21,15 +21,14 @@ export function TechKeyboard() {
         <SectionHeading
           eyebrow="Skills & Stack"
           title="Interactive Tech Keyboard"
-          description="Hover any keycap to inspect its focus and proficiency. Click a key for project usage."
+          description="Hover any sculpted keycap to inspect its focus and proficiency. Press a key for project details."
         />
       </Reveal>
 
-      {/* Dynamic Readout Display above the keyboard */}
+      {/* Dynamic Readout Bar above the keyboard */}
       <Reveal delay={60} className="mt-10">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            {/* Left: Active tech name & usedFor */}
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-solid)] p-2.5">
                 <img
@@ -65,7 +64,7 @@ export function TechKeyboard() {
               </div>
             </div>
 
-            {/* Right: Animated proficiency indicator */}
+            {/* Animated proficiency bar */}
             <div className="w-full shrink-0 sm:w-56">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-[var(--faint)]">Proficiency</span>
@@ -87,72 +86,80 @@ export function TechKeyboard() {
         </div>
       </Reveal>
 
-      {/* Tactile Mechanical Keyboard Chassis */}
-      <Reveal delay={110} className="mt-5">
-        <div className="rounded-[28px] border border-[var(--border)] bg-[var(--keycap-tray)] p-4 sm:p-6 lg:p-7">
-          <div className="mb-4 flex items-center justify-between px-1 font-mono text-[11px] text-[var(--faint)]">
-            <span className="inline-flex items-center gap-1.5">
-              <Keyboard className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              SRM-18 · MECHANICAL STACK BOARD
-            </span>
-            <span>Click any key for details</span>
-          </div>
+      {/* 3D Isometric Mechanical Keyboard Stage */}
+      <Reveal delay={110} className="mt-6">
+        <div className="kb-stage flex justify-center px-2 py-8 sm:px-6 sm:py-14">
+          <div className="kb-chassis w-full max-w-[780px] rounded-[28px] p-4 sm:p-6">
+            {/* Dark chassis top bezel */}
+            <div className="mb-4 flex items-center justify-between px-1.5 font-mono text-[10px] tracking-[0.14em] text-slate-400 sm:text-[11px]">
+              <span className="inline-flex items-center gap-2">
+                <Keyboard className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
+                SRM-18 • MECHANICAL STACK BOARD
+              </span>
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-400 shadow-[0_0_6px_rgba(45,212,191,0.85)]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400/70" />
+                <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
+              </div>
+            </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-3.5">
-            {SKILLS.map((skill) => {
-              const isCurrent = activeSkill.id === skill.id;
-              const isSelected = selectedSkill?.id === skill.id;
+            {/* Recessed keycap well (6x3 grid on sm+, 3x6 on mobile) */}
+            <div className="kb-well rounded-[20px] p-3 sm:p-4">
+              <div className="grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-6 sm:gap-x-3 sm:gap-y-4">
+                {SKILLS.map((skill) => {
+                  const isSelected = selectedSkill?.id === skill.id;
+                  const kc = skill.keycap;
 
-              return (
-                <button
-                  key={skill.id}
-                  type="button"
-                  data-active={isSelected ? 'true' : 'false'}
-                  onMouseEnter={() => setActiveSkill(skill)}
-                  onFocus={() => setActiveSkill(skill)}
-                  onClick={() => {
-                    setActiveSkill(skill);
-                    setSelectedSkill(skill);
-                  }}
-                  aria-label={`${skill.name} — ${skill.proficiency}. Click for details.`}
-                  className={`keycap group relative flex aspect-square cursor-pointer flex-col items-center justify-between rounded-2xl p-3 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:p-3.5 ${
-                    isCurrent ? 'border-[var(--accent-border)]' : ''
-                  }`}
-                >
-                  {/* Top-left subtle brand LED indicator */}
-                  <div className="flex w-full items-center justify-between">
-                    <span
-                      className="h-2 w-2 rounded-full opacity-80 transition-opacity group-hover:opacity-100"
-                      style={{ backgroundColor: skill.accent }}
-                      aria-hidden="true"
-                    />
-                    <span className="font-mono text-[9px] uppercase text-[var(--faint)] opacity-75">
-                      {skill.proficiency.slice(0, 3)}
-                    </span>
-                  </div>
+                  return (
+                    <button
+                      key={skill.id}
+                      type="button"
+                      data-pressed={isSelected ? 'true' : 'false'}
+                      style={{
+                        '--kc-top': kc.top,
+                        '--kc-side': kc.side,
+                        '--kc-text': kc.text,
+                      }}
+                      onMouseEnter={() => setActiveSkill(skill)}
+                      onFocus={() => setActiveSkill(skill)}
+                      onClick={() => {
+                        setActiveSkill(skill);
+                        setSelectedSkill(skill);
+                      }}
+                      aria-label={`${skill.name} — ${skill.proficiency}. Click for details.`}
+                      className="keycap-3d group relative flex aspect-square cursor-pointer flex-col items-center justify-between rounded-[14px] p-2.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 sm:p-3"
+                    >
+                      {/* Subtle sculpted inner top-face ring */}
+                      <span
+                        className="pointer-events-none absolute inset-[4px] rounded-[10px] border border-white/15"
+                        aria-hidden="true"
+                      />
 
-                  {/* Tech Logo */}
-                  <div className="flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10">
-                    <img
-                      src={skill.icon}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      className={`h-8 w-8 object-contain transition-transform duration-150 group-hover:scale-105 sm:h-9 sm:w-9 ${
-                        INVERT_IN_DARK.has(skill.id)
-                          ? '[html[data-theme=dark]_&]:invert'
-                          : ''
-                      }`}
-                    />
-                  </div>
+                      {/* Tech logo inside clean high-contrast icon badge */}
+                      <div
+                        className="relative z-10 mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg p-1.5 shadow-sm sm:h-10 sm:w-10"
+                        style={{ backgroundColor: kc.badgeBg }}
+                      >
+                        <img
+                          src={skill.icon}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className={`h-full w-full object-contain ${
+                            kc.invertIcon ? 'invert' : ''
+                          }`}
+                        />
+                      </div>
 
-                  {/* Keycap Legend */}
-                  <span className="w-full truncate font-mono text-[11px] font-medium text-[var(--text-secondary)] group-hover:text-[var(--text)]">
-                    {skill.shortLabel}
-                  </span>
-                </button>
-              );
-            })}
+                      {/* Crisp keycap legend */}
+                      <span className="relative z-10 w-full truncate font-mono text-[10px] font-semibold tracking-tight sm:text-[11px]">
+                        {skill.shortLabel}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </Reveal>
