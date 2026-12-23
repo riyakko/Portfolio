@@ -33,44 +33,43 @@ export function Navbar({ theme, onToggleTheme }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--nav-bg)] backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-6 sm:px-8">
-        {/* Brand mark */}
+      <div className="mx-auto flex min-h-16 max-w-[1180px] items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
+        {/* Left: Full name (never abbreviated, scales cleanly on mobile) */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          className="inline-flex min-w-0 items-center gap-2.5 font-display text-[13px] font-bold leading-tight tracking-tight text-[var(--text)] transition-colors hover:text-[var(--accent)] sm:text-sm lg:text-base"
         >
           <span
-            className="h-2 w-2 rounded-full bg-[var(--accent)]"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
             aria-hidden="true"
           />
-          {PROFILE.brand}
+          <span className="break-words">{PROFILE.fullName}</span>
         </a>
 
-        {/* Desktop navigation with scroll-spy */}
-        <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
-          {NAV_LINKS.map((link) => {
-            const id = link.href.replace('#', '');
-            const isActive = activeSection === id;
+        {/* Right: Exact 5 nav links + theme toggle */}
+        <div className="flex shrink-0 items-center gap-2">
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map((link) => {
+              const id = link.href.replace('#', '');
+              const isActive = activeSection === id;
 
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? 'location' : undefined}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
-                  isActive
-                    ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
-                    : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]'
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-text)]'
+                      : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Theme toggle + Primary CTA + Mobile trigger */}
-        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -84,13 +83,6 @@ export function Navbar({ theme, onToggleTheme }) {
               <Moon className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
-
-          <a
-            href="#contact"
-            className="hidden rounded-full border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-1.5 text-sm font-medium text-[var(--accent-text)] transition-all duration-200 hover:bg-[var(--accent-bg-hover)] md:inline-flex"
-          >
-            Let&apos;s Talk
-          </a>
 
           <button
             type="button"
@@ -115,7 +107,7 @@ export function Navbar({ theme, onToggleTheme }) {
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[var(--border-subtle)] bg-[var(--surface-solid)] px-6 py-4 md:hidden"
+          className="border-t border-[var(--border-subtle)] bg-[var(--surface-solid)] px-5 py-4 md:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
@@ -138,13 +130,6 @@ export function Navbar({ theme, onToggleTheme }) {
                 </a>
               );
             })}
-            <a
-              href="#contact"
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-2.5 text-sm font-medium text-[var(--accent-text)]"
-            >
-              Let&apos;s Talk
-            </a>
           </div>
         </nav>
       )}

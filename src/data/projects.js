@@ -1,153 +1,109 @@
 /**
- * Featured portfolio projects.
- * Swap in your final URLs, screenshots (in /public/images/), and architecture notes here.
- *
- * Categories supported by the FilterBar:
- * - 'All'
- * - 'Web & Mobile'
- * - 'Full-Stack'
- * - 'Freelance/UI'
+ * Featured projects for the interactive scattered card deck.
+ * Easily swap links, screenshots (in /public/images/), or copy here.
  */
-
-export const PROJECT_CATEGORIES = [
-  'All',
-  'Web & Mobile',
-  'Full-Stack',
-  'Freelance/UI',
-];
 
 export const PROJECTS = [
   {
     id: 'tinigbayan',
+    cardNumber: '01',
     title: 'TinigBayan',
-    summary: 'Civic reporting & community feedback platform built for transparent local triage.',
-    categories: ['Web & Mobile', 'Full-Stack'],
-    primaryCategory: 'Web & Mobile',
-    tags: ['React', 'Tailwind CSS', 'REST API'],
-    stack: ['React', 'Tailwind CSS', 'Node.js', 'MySQL', 'REST API'],
-    role: 'Full-Stack Developer & Product Designer',
-    impact: 'Streamlines resident reporting and status transparency without manual follow-ups.',
+    category: 'Web & Android App',
+    summary: 'Real-time Tagalog & Bisaya translation app for web and Android.',
+    role: 'Full-Stack & Mobile Developer · UI Designer',
     year: '2025',
     image: '/images/tinigbayan-preview.svg',
-    architecture:
-      'Modular client-server architecture separating citizen submission flows from barangay/LGU moderation queues. Designed with optimistic UI updates, structured ticket states, and mobile-first form validation for low-bandwidth access.',
-    highlights: [
-      'Guided multi-step incident submission with photo evidence and category tagging.',
-      'Real-time status timeline so residents can track resolution progress without follow-up calls.',
-      'Role-based moderation dashboard with priority filtering and audit logs.',
+    description:
+      'A cross-platform communication tool designed to bridge everyday Tagalog and Bisaya conversations across web and Android with instant translation and clean, accessible typography.',
+    problem:
+      'Regional language barriers in everyday community, travel, and school conversations often lack fast, locally tuned translation tools that work smoothly on mobile devices.',
+    solution:
+      'Built a lightweight Web & Android experience with quick speech/text input, clear side-by-side translation cards, saved phrase history, and an uncluttered mobile-first interface.',
+    stack: ['React.js', 'Flutter', 'Dart', 'Tailwind CSS', 'Firebase'],
+    features: [
+      'Real-time bidirectional Tagalog ↔ Bisaya text translation with instant swap.',
+      'Clean phrasebook & recent history for quick offline-friendly recall.',
+      'Consistent, high-contrast UI tailored for one-handed Android and desktop web use.',
     ],
-    liveUrl: '', // Add your deployed TinigBayan URL when ready
+    liveUrl: '', // Add live URL when deployed
     repoUrl: 'https://github.com/riyakko',
+    // Organic scattered pile layout (rotation deg, x/y px offset)
+    scatter: { rotate: -11, x: -72, y: 14 },
   },
   {
     id: 'millies-munchies',
+    cardNumber: '02',
     title: "Millie's Munchies",
-    summary: 'Cozy-modern bakery storefront and streamlined product ordering platform.',
-    categories: ['Freelance/UI', 'Full-Stack'],
-    primaryCategory: 'Freelance/UI',
-    tags: ['JavaScript', 'UI Design', 'Storefront'],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI', 'Brand System'],
+    category: 'Cross-Platform System',
+    summary: 'Cross-platform ordering, checkout & inventory management system.',
     role: 'Front-End Developer & Brand Designer',
-    impact: 'Gave a local bakery a cohesive digital storefront for browsing and direct orders.',
     year: '2025',
     image: '/images/BRAND LOGO.png',
     imageFit: 'contain',
-    architecture:
-      'Lightweight storefront engineered for fast first-contentful paint and zero-friction mobile browsing. Combines a cohesive visual identity with clear menu hierarchy and direct inquiry/order triggers.',
-    highlights: [
-      'Crafted brand logo, typography hierarchy, and cohesive social media collateral.',
-      'Structured product showcase with clear pricing and mobile-friendly call-to-action flows.',
-      'Elevated the bakery’s online credibility for organic customer discovery.',
+    description:
+      'A cozy-modern bakery platform combining a welcoming customer storefront with structured checkout flows and real-time product & stock tracking.',
+    problem:
+      'Manual DM ordering led to slow customer responses, missed customizations, and difficulty keeping track of daily baked inventory.',
+    solution:
+      'Designed and built an inviting storefront with clear menu categorization, guided checkout steps, and structured inventory visibility so customers order effortlessly.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Figma'],
+    features: [
+      'Customer-friendly product catalog with clear pricing and mobile-first checkout flow.',
+      'Inventory status tracking to prevent overselling limited daily batches.',
+      'Cohesive brand identity, logo design, and responsive landing presentation.',
     ],
     liveUrl: 'https://milliesmunchies.xo.je/',
     repoUrl: 'https://github.com/riyakko',
+    scatter: { rotate: -3.5, x: -22, y: -12 },
   },
   {
     id: 'dine-prime',
+    cardNumber: '03',
     title: 'Dine Prime',
-    summary: 'Modern restaurant reservation and digital dining experience for mobile and web.',
-    categories: ['Web & Mobile', 'Freelance/UI'],
-    primaryCategory: 'Web & Mobile',
-    tags: ['React', 'UI/UX', 'Mobile-First'],
-    stack: ['React', 'Tailwind CSS', 'Figma', 'Firebase / REST'],
-    role: 'UI/UX Designer & Front-End Developer',
-    impact: 'Cuts table booking down to a focused 3-step mobile flow with instant menu browsing.',
+    category: 'Full-Stack Platform',
+    summary: 'Full-stack restaurant reservation, ordering & kitchen display system.',
+    role: 'Full-Stack Developer & UI/UX Designer',
     year: '2025',
     image: '/images/dine-prime-preview.svg',
-    architecture:
-      'Component-driven reservation flow built around instant availability checks, curated menu previews, and clean state transitions between browsing, party selection, and booking confirmation.',
-    highlights: [
-      'Streamlined 3-step table booking flow minimizing form fatigue on mobile screens.',
-      'Filterable digital menu with dietary tags and high-contrast typography.',
-      'Reusable design tokens and interactive Figma prototype aligned 1:1 with code.',
+    description:
+      'An integrated dining platform connecting guest table reservations, digital menu ordering, and a live kitchen display view for smoother restaurant service.',
+    problem:
+      'Disconnected paper reservations and verbal kitchen handoffs caused table bottlenecks, order delays, and miscommunication during peak dining hours.',
+    solution:
+      'Unified guest booking, digital ordering, and kitchen ticket queues into one responsive system with clear order statuses from table to kitchen pass.',
+    stack: ['React.js', 'Tailwind CSS', 'Supabase', 'Vite', 'Figma'],
+    features: [
+      '3-step table reservation flow with live time-slot availability.',
+      'Filterable digital menu with cart summary and order customization.',
+      'Real-time Kitchen Display System (KDS) queue with ticket status updates.',
     ],
-    liveUrl: '', // Add your deployed Dine Prime URL when ready
+    liveUrl: '', // Add live URL when deployed
     repoUrl: 'https://github.com/riyakko',
+    scatter: { rotate: 4.5, x: 28, y: -6 },
   },
   {
-    id: 'cargoconnect',
-    title: 'CargoConnect',
-    summary: 'Logistics service platform with shipment booking, tracking, and manifest views.',
-    categories: ['Full-Stack', 'Freelance/UI'],
-    primaryCategory: 'Full-Stack',
-    tags: ['PHP', 'MySQL', 'Bootstrap'],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'PHP', 'MySQL'],
-    role: 'Front-End Developer & System Designer',
-    impact: 'Established a credible online presence and centralized shipment booking workflows.',
-    year: '2024',
-    image: '/images/CARGO CONNECT.png',
-    architecture:
-      'Server-rendered PHP and MySQL application pairing a conversion-focused marketing front end with operational modules for shipment booking, manifest records, and status tracking.',
-    highlights: [
-      'Built responsive service showcase and lead-capture inquiry flow.',
-      'Structured relational database schema for bookings, manifests, and shipment updates.',
-      'Delivered a credible digital presence for a growing logistics operation.',
+    id: 'interactive-3d-web',
+    cardNumber: '04',
+    title: 'Interactive 3D Web Experiences',
+    category: 'Creative Web · 3D',
+    summary: 'Interactive React + Three.js scenes, spatial UI, and WebGL experiments.',
+    role: 'Creative Front-End Developer',
+    year: '2025',
+    image: '/images/threejs-preview.svg',
+    description:
+      'A curated collection of interactive 3D web prototypes exploring lighting, camera choreography, shader materials, and responsive WebGL performance inside React.',
+    problem:
+      'Many 3D web demos sacrifice usability and frame rate for visual novelty, resulting in sluggish mobile experiences and unclear navigation.',
+    solution:
+      'Engineered lightweight React + Three.js scenes using instanced geometry, restrained camera controls, and graceful fallbacks for reduced-motion users.',
+    stack: ['React.js', 'Three.js', 'Vite', 'Tailwind CSS', 'Vercel'],
+    features: [
+      'Smooth 60fps interactive WebGL canvases integrated with React state.',
+      'Orbit, hover, and scroll-linked camera transitions with clamped performance budgets.',
+      'Clean UI overlays and responsive canvas resizing across viewports.',
     ],
-    liveUrl: 'http://cargoconnect.atwebpages.com/',
+    liveUrl: '', // Add live URL when deployed
     repoUrl: 'https://github.com/riyakko',
-  },
-  {
-    id: 'iskonek',
-    title: 'ISKOnek',
-    summary: 'Centralized student records, authentication, and enrollment management system.',
-    categories: ['Full-Stack'],
-    primaryCategory: 'Full-Stack',
-    tags: ['PHP', 'MySQL', 'CRUD'],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
-    role: 'Full-Stack Developer',
-    impact: 'Centralized student records and replaced manual enrollment tracking steps.',
-    year: '2024',
-    image: '/images/ISKONEK.png',
-    architecture:
-      'Full-stack MVC-inspired web application with session-based authentication, normalized MySQL tables for student profiles and enrollment records, and a unified administrative dashboard.',
-    highlights: [
-      'Replaced repetitive manual record tracking with validated CRUD workflows.',
-      'Implemented role-aware login authentication and student self-service views.',
-      'Designed clean tabular layouts for fast scanning of enrollment data.',
-    ],
-    liveUrl: '',
-    repoUrl: 'https://github.com/riyakko',
-  },
-  {
-    id: 'growbit',
-    title: 'GrowBit',
-    summary: 'Habit tracking and goal-setting app with visual progress dashboards.',
-    categories: ['Web & Mobile'],
-    primaryCategory: 'Web & Mobile',
-    tags: ['Java', 'XML', 'MySQL'],
-    stack: ['Java', 'XML', 'PHP', 'MySQL'],
-    role: 'Lead Developer',
-    impact: 'Turned daily habit logs into clear streak visuals and actionable profile goals.',
-    year: '2024',
-    image: '/images/GROWBIT.jpg',
-    architecture:
-      'Android/Java client paired with a PHP & MySQL persistence layer. Organizes daily check-ins, streak calculations, and profile goals into clear, low-friction visual summaries.',
-    highlights: [
-      'Led team task breakdown, UI implementation, and backend integration.',
-      'Built user profile management and daily habit streak tracking.',
-      'Translated raw completion logs into motivating progress visualizations.',
-    ],
-    liveUrl: '',
-    repoUrl: 'https://github.com/riyakko',
+    scatter: { rotate: 12, x: 76, y: 18 },
   },
 ];

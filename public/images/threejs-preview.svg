@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg3d" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1322"/>
+      <stop offset="100%" stop-color="#111d30"/>
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="48%" r="40%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3d)"/>
+  <rect width="800" height="500" fill="url(#orbGlow)"/>
+
+  <!-- Subtle perspective grid floor -->
+  <g stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1">
+    <line x1="80" y1="420" x2="720" y2="420"/>
+    <line x1="140" y1="380" x2="660" y2="380"/>
+    <line x1="200" y1="345" x2="600" y2="345"/>
+    <line x1="400" y1="320" x2="120" y2="450"/>
+    <line x1="400" y1="320" x2="260" y2="450"/>
+    <line x1="400" y1="320" x2="400" y2="450"/>
+    <line x1="400" y1="320" x2="540" y2="450"/>
+    <line x1="400" y1="320" x2="680" y2="450"/>
+  </g>
+
+  <!-- Wireframe isometric cube / crystal -->
+  <g transform="translate(400 220)">
+    <polygon points="0,-108 94,-54 94,54 0,108 -94,54 -94,-54" fill="#2dd4bf" fill-opacity="0.08" stroke="#2dd4bf" stroke-opacity="0.7" stroke-width="2"/>
+    <polygon points="0,-108 94,-54 0,0 -94,-54" fill="#38bdf8" fill-opacity="0.14" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="0" y2="108" stroke="#5eead4" stroke-opacity="0.6" stroke-width="1.5"/>
+    <polygon points="0,-58 50,-29 50,29 0,58 -50,29 -50,-29" fill="none" stroke="#e2e8f0" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="-108" r="4" fill="#5eead4"/>
+    <circle cx="94" cy="-54" r="4" fill="#7dd3fc"/>
+    <circle cx="-94" cy="-54" r="4" fill="#7dd3fc"/>
+    <circle cx="0" cy="0" r="4" fill="#f8fafc"/>
+  </g>
+
+  <!-- Minimal WebGL HUD -->
+  <rect x="44" y="38" width="196" height="32" rx="16" fill="#0f172a" fill-opacity="0.8" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <text x="142" y="58" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="11">THREE.JS · WEBGL SCENE</text>
+
+  <rect x="612" y="38" width="144" height="32" rx="16" fill="#0f172a" fill-opacity="0.8" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="684" y="58" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">60 FPS · ORBIT</text>
+</svg>

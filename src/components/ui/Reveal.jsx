@@ -1,32 +1,30 @@
-import { useInView } from '../../hooks/useInView';
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export function Reveal({
   children,
   className = '',
   delay = 0,
-  as: Component = 'div',
+  y = 16,
 }) {
-  const [ref, isInView] = useInView({ threshold: 0.1 });
-  const reducedMotion = usePrefersReducedMotion();
+  const prefersReduced = useReducedMotion();
 
-  const isVisible = reducedMotion || isInView;
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
-    <Component
-      ref={ref}
-      style={
-        reducedMotion
-          ? undefined
-          : {
-              transitionDelay: `${delay}ms`,
-            }
-      }
-      className={`transform-gpu transition-[opacity,transform] duration-300 ease-out will-change-[opacity,transform] ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-      } ${className}`}
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{
+        duration: 0.42,
+        delay: delay / 1000,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
     >
       {children}
-    </Component>
+    </motion.div>
   );
 }

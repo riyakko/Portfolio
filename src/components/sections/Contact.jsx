@@ -1,10 +1,26 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Loader2, Mail, Send } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Loader2,
+  Mail,
+  Send,
+} from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+
+const SOCIAL_ICONS = {
+  linkedin: Linkedin,
+  onlinejobs: Briefcase,
+  github: Github,
+};
 
 export function Contact({ onNotify }) {
   const [copied, setCopied] = useState(false);
@@ -88,16 +104,16 @@ export function Contact({ onNotify }) {
       className="mx-auto max-w-[1160px] border-t border-[var(--border-subtle)] px-6 py-20 sm:px-8 sm:py-28"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Left: direct copyable email & links */}
+        {/* Left: Direct email copy + LinkedIn, OnlineJobs.ph, GitHub */}
         <Reveal className="lg:col-span-5">
           <SectionHeading
             eyebrow="Contact"
             title="Let's build something thoughtful."
-            description="Open for freelance web projects, UI collaborations, and internships."
+            description="Open for freelance web & mobile projects, UI design, and remote roles."
           />
 
           <div className="mt-8 space-y-3">
-            {/* Direct copyable email */}
+            {/* One-click copyable email */}
             <button
               type="button"
               onClick={handleCopyEmail}
@@ -120,7 +136,7 @@ export function Contact({ onNotify }) {
               <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]">
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[var(--accent-2)]" />
+                    <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
                     Copied
                   </>
                 ) : (
@@ -132,26 +148,37 @@ export function Contact({ onNotify }) {
               </span>
             </button>
 
-            {/* Social links */}
-            <div className="grid grid-cols-2 gap-3">
-              {PROFILE.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm transition-all duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
-                >
-                  <div>
-                    <p className="font-medium text-[var(--text)]">{social.label}</p>
-                    <p className="font-mono text-xs text-[var(--muted)]">{social.handle}</p>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[var(--faint)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
+            {/* LinkedIn, OnlineJobs.ph & GitHub */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-1">
+              {PROFILE.socials.map((social) => {
+                const Icon = SOCIAL_ICONS[social.id] || ArrowUpRight;
+
+                return (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] transition-colors group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-[var(--text)]">{social.label}</p>
+                        <p className="font-mono text-xs text-[var(--muted)]">
+                          {social.handle}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[var(--faint)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </Reveal>
@@ -162,7 +189,6 @@ export function Contact({ onNotify }) {
             onSubmit={handleSubmit}
             className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8"
           >
-            {/* Hidden spam honeypot */}
             <input
               type="text"
               name="botcheck"

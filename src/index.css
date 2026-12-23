@@ -7,50 +7,16 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* ── THEME TOKENS ────────────────────────────────────────────── */
+/* ── THEME TOKENS (Light-first clean off-white + teal/slate) ─── */
 :root,
-[data-theme="dark"] {
-  --bg: #070b12;
-  --surface: rgba(14, 20, 32, 0.84);
-  --surface-solid: #0d1320;
-  --surface-subtle: rgba(255, 255, 255, 0.03);
-  --surface-hover: #111928;
-  --nav-bg: rgba(7, 11, 18, 0.78);
-  --backdrop: rgba(4, 7, 13, 0.8);
-
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --muted: #94a3b8;
-  --faint: #64748b;
-
-  --border: rgba(255, 255, 255, 0.085);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.16);
-
-  --accent: #38bdf8;
-  --accent-text: #bae6fd;
-  --accent-bg: rgba(56, 189, 248, 0.14);
-  --accent-bg-hover: rgba(56, 189, 248, 0.22);
-  --accent-border: rgba(56, 189, 248, 0.38);
-
-  --accent-2: #2dd4bf;
-  --accent-2-text: #5eead4;
-  --accent-2-bg: rgba(45, 212, 191, 0.1);
-  --accent-2-border: rgba(45, 212, 191, 0.28);
-
-  --grid-line: rgba(148, 163, 184, 0.045);
-  --aura-primary: rgba(56, 189, 248, 0.09);
-  --aura-secondary: rgba(45, 212, 191, 0.07);
-}
-
 [data-theme="light"] {
   --bg: #f6f4ef;
-  --surface: rgba(255, 255, 255, 0.86);
+  --surface: rgba(255, 255, 255, 0.88);
   --surface-solid: #ffffff;
   --surface-subtle: rgba(15, 23, 42, 0.035);
   --surface-hover: #ffffff;
   --nav-bg: rgba(246, 244, 239, 0.84);
-  --backdrop: rgba(15, 23, 42, 0.48);
+  --backdrop: rgba(15, 23, 42, 0.45);
 
   --text: #0f172a;
   --text-secondary: #334155;
@@ -61,20 +27,62 @@
   --border-subtle: rgba(15, 23, 42, 0.07);
   --border-strong: rgba(15, 23, 42, 0.18);
 
-  --accent: #0284c7;
-  --accent-text: #0369a1;
-  --accent-bg: rgba(2, 132, 199, 0.1);
-  --accent-bg-hover: rgba(2, 132, 199, 0.16);
-  --accent-border: rgba(2, 132, 199, 0.32);
+  --accent: #0d9488;
+  --accent-text: #0f766e;
+  --accent-bg: rgba(13, 148, 136, 0.1);
+  --accent-bg-hover: rgba(13, 148, 136, 0.16);
+  --accent-border: rgba(13, 148, 136, 0.34);
 
-  --accent-2: #0d9488;
-  --accent-2-text: #0f766e;
-  --accent-2-bg: rgba(13, 148, 136, 0.1);
-  --accent-2-border: rgba(13, 148, 136, 0.28);
+  --accent-2: #0284c7;
+  --accent-2-text: #0369a1;
+  --accent-2-bg: rgba(2, 132, 199, 0.09);
+  --accent-2-border: rgba(2, 132, 199, 0.28);
 
   --grid-line: rgba(15, 23, 42, 0.045);
-  --aura-primary: rgba(2, 132, 199, 0.08);
-  --aura-secondary: rgba(13, 148, 136, 0.07);
+  --aura-primary: rgba(13, 148, 136, 0.09);
+  --aura-secondary: rgba(2, 132, 199, 0.07);
+
+  --keycap-tray: #ebe7de;
+  --keycap-face: #ffffff;
+  --keycap-side: #d6d0c4;
+}
+
+[data-theme="dark"] {
+  --bg: #070b12;
+  --surface: rgba(14, 20, 32, 0.86);
+  --surface-solid: #0d1320;
+  --surface-subtle: rgba(255, 255, 255, 0.035);
+  --surface-hover: #111928;
+  --nav-bg: rgba(7, 11, 18, 0.8);
+  --backdrop: rgba(4, 7, 13, 0.8);
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #64748b;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.17);
+
+  --accent: #2dd4bf;
+  --accent-text: #5eead4;
+  --accent-bg: rgba(45, 212, 191, 0.13);
+  --accent-bg-hover: rgba(45, 212, 191, 0.22);
+  --accent-border: rgba(45, 212, 191, 0.36);
+
+  --accent-2: #38bdf8;
+  --accent-2-text: #bae6fd;
+  --accent-2-bg: rgba(56, 189, 248, 0.12);
+  --accent-2-border: rgba(56, 189, 248, 0.3);
+
+  --grid-line: rgba(148, 163, 184, 0.045);
+  --aura-primary: rgba(45, 212, 191, 0.09);
+  --aura-secondary: rgba(56, 189, 248, 0.08);
+
+  --keycap-tray: #0b111d;
+  --keycap-face: #131c2e;
+  --keycap-side: #090e18;
 }
 
 @layer base {
@@ -114,48 +122,31 @@
   mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 35%, transparent 100%);
 }
 
-/* GPU-composited modal & toast keyframes */
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Tactile 3D mechanical keycap styling */
+.keycap {
+  background: var(--keycap-face);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 5px 0 var(--keycap-side),
+    0 8px 14px rgba(15, 23, 42, 0.08);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
 }
 
-@keyframes modalSlideUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+.keycap:hover {
+  transform: translateY(2px);
+  box-shadow:
+    0 3px 0 var(--keycap-side),
+    0 4px 10px rgba(15, 23, 42, 0.08);
 }
 
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.animate-modal-backdrop {
-  animation: modalFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-modal-panel {
-  animation: modalSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-toast {
-  animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.keycap:active,
+.keycap[data-active="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 var(--keycap-side),
+    0 2px 4px rgba(15, 23, 42, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {

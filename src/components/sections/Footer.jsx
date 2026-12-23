@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-[var(--border-subtle)]">
       <div className="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-[var(--faint)] sm:flex-row sm:px-8">
         <p>
-          © {new Date().getFullYear()} {PROFILE.name}. Built with React &amp; Tailwind CSS.
+          © {new Date().getFullYear()} {PROFILE.fullName}. Built with React, Tailwind CSS &amp; Framer Motion.
         </p>
         <a
           href="#top"
