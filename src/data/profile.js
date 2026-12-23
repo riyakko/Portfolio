@@ -17,14 +17,14 @@ export const PROFILE = {
       label: 'LinkedIn',
       handle: 'Samantha Rianne Mariano',
       // Replace with your exact LinkedIn profile URL
-      href: 'https://www.linkedin.com/in/samantha-rianne-mariano',
+      href: 'www.linkedin.com/in/samantha-rianne-mariano-430aa5406',
     },
     {
       id: 'onlinejobs',
       label: 'OnlineJobs.ph',
       handle: 'Hire on OnlineJobs.ph',
       // Replace with your exact OnlineJobs.ph jobseeker profile URL
-      href: 'https://www.onlinejobs.ph/',
+      href: 'https://www.onlinejobs.ph/jobseekers/info/4957165',
     },
     {
       id: 'github',
