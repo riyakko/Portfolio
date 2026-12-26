@@ -17,12 +17,6 @@ export const PROFILE = {
       href: 'https://www.linkedin.com/in/samantha-rianne-mariano-430aa5406',
     },
     {
-      id: 'onlinejobs',
-      label: 'OnlineJobs.ph',
-      handle: 'Hire on OnlineJobs.ph',
-      href: 'https://www.onlinejobs.ph/jobseekers/info/4957165',
-    },
-    {
       id: 'github',
       label: 'GitHub',
       handle: '@riyakko',

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
-  Briefcase,
   Check,
   Copy,
   Github,
@@ -19,7 +18,6 @@ const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
 
 const SOCIAL_ICONS = {
   linkedin: Linkedin,
-  onlinejobs: Briefcase,
   github: Github,
 };
 
