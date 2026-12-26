@@ -34,7 +34,7 @@ export function TechKeyboard() {
         <Reveal>
           <SectionHeading
             eyebrow="Skills & Stack"
-            title="Interactive Tech Keyboard"
+            title="Skills & Tech Stack"
             description="Hover any sculpted keycap to inspect its focus and proficiency. Press a key for project details."
           />
         </Reveal>
@@ -48,11 +48,10 @@ export function TechKeyboard() {
                   <img
                     src={activeSkill.icon}
                     alt={activeSkill.name}
-                    className={`h-full w-full object-contain ${
-                      INVERT_IN_DARK.has(activeSkill.id)
-                        ? '[html[data-theme=dark]_&]:invert'
-                        : ''
-                    }`}
+                    className={`h-full w-full object-contain ${INVERT_IN_DARK.has(activeSkill.id)
+                      ? '[html[data-theme=dark]_&]:invert'
+                      : ''
+                      }`}
                   />
                 </div>
 
@@ -142,10 +141,10 @@ export function TechKeyboard() {
                           prefersReduced
                             ? { duration: 0.01 }
                             : {
-                                duration: 0.34,
-                                delay: waveDelay,
-                                ease: [0.22, 1, 0.36, 1],
-                              }
+                              duration: 0.34,
+                              delay: waveDelay,
+                              ease: [0.22, 1, 0.36, 1],
+                            }
                         }
                       >
                         <button
@@ -179,9 +178,8 @@ export function TechKeyboard() {
                               alt=""
                               aria-hidden="true"
                               loading="lazy"
-                              className={`h-full w-full object-contain ${
-                                kc.invertIcon ? 'invert' : ''
-                              }`}
+                              className={`h-full w-full object-contain ${kc.invertIcon ? 'invert' : ''
+                                }`}
                             />
                           </div>
 
